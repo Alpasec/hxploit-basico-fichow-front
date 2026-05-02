@@ -42,6 +42,11 @@ function handleRegister(e) {
         return;
     }
 
+    if (password.length < 4) {
+        showError(errorAlert, 'Password must have at least 4 characters');
+        return;
+    }
+
     api.post('/auth/register', { full_name: fullName, email, password })
         .then(response => {
             if (response.success) {
