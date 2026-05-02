@@ -1,0 +1,5 @@
+{
+  "installCommand": "",
+  "buildCommand": "python3 scripts/build_static.py || python scripts/build_static.py",
+  "outputDirectory": "dist"
+}

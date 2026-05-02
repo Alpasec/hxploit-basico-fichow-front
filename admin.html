@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Fichow</title>
+    <link rel="stylesheet" href="/src/css/styles.css">
+    <script src="/src/js/env.js"></script>
+</head>
+<body>
+    <div id="navbar"></div>
+    <div class="container">
+        <div class="page-header">
+            <h1 class="page-title" style="color:var(--error);">Admin Panel</h1>
+        </div>
+        
+        <div class="grid grid-cols-4 mb-4" id="adminSummary">
+            <div class="card card-body text-center">
+                <h3 style="color:var(--muted)">Total Users</h3>
+                <div id="totalUsers" style="font-size: 2.5rem; font-weight: 800; color: var(--text);">0</div>
+            </div>
+            <div class="card card-body text-center">
+                <h3 style="color:var(--muted)">Total Products</h3>
+                <div id="totalProducts" style="font-size: 2.5rem; font-weight: 800; color: var(--text);">0</div>
+            </div>
+            <div class="card card-body text-center">
+                <h3 style="color:var(--muted)">Total Orders</h3>
+                <div id="totalOrders" style="font-size: 2.5rem; font-weight: 800; color: var(--text);">0</div>
+            </div>
+            <div class="card card-body text-center">
+                <h3 style="color:var(--muted)">Total Sales</h3>
+                <div id="totalSales" style="font-size: 2.5rem; font-weight: 800; color: var(--success);">S/ 0.00</div>
+            </div>
+            <div class="card card-body text-center">
+                <h3 style="color:var(--muted)">Transactions</h3>
+                <div id="totalTransactions" style="font-size: 2.5rem; font-weight: 800; color: var(--text);">0</div>
+            </div>
+            <div class="card card-body text-center">
+                <h3 style="color:var(--muted)">Wallet Balance</h3>
+                <div id="totalWalletBalance" style="font-size: 2.5rem; font-weight: 800; color: var(--primary);">S/ 0.00</div>
+            </div>
+        </div>
+        
+        <div id="adminAlert" class="alert hidden"></div>
+
+        <div class="card mb-4">
+            <div class="card-body">
+                <h2 class="section-title">Users</h2>
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Role</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="usersTable">
+                            <tr><td colspan="6">Loading users...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="card mb-4">
+            <div class="card-body">
+                <h2 class="section-title">Products</h2>
+                <form id="productForm" class="admin-form">
+                    <input id="productName" class="form-control" placeholder="Name" required>
+                    <input id="productCategory" class="form-control" placeholder="Category" required>
+                    <input id="productPrice" class="form-control" type="number" min="0.01" step="0.01" placeholder="Price" required>
+                    <input id="productStock" class="form-control" type="number" min="0" step="1" placeholder="Stock" required>
+                    <input id="productImage" class="form-control" placeholder="Image URL">
+                    <textarea id="productDescription" class="form-control" placeholder="Description"></textarea>
+                    <button class="btn btn-primary" type="submit">Create Product</button>
+                </form>
+                <div class="table-responsive mt-4">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Category</th>
+                                <th>Price</th>
+                                <th>Stock</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="productsTable">
+                            <tr><td colspan="7">Loading products...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="card mb-4">
+            <div class="card-body">
+                <h2 class="section-title">Coupons</h2>
+                <form id="couponForm" class="admin-form">
+                    <input id="couponCode" class="form-control" placeholder="Code" required>
+                    <select id="couponType" class="form-control" required>
+                        <option value="PERCENTAGE">Percentage</option>
+                        <option value="FIXED">Fixed</option>
+                    </select>
+                    <input id="couponValue" class="form-control" type="number" min="0.01" step="0.01" placeholder="Value" required>
+                    <input id="couponMaxUses" class="form-control" type="number" min="1" step="1" placeholder="Max uses">
+                    <input id="couponMinPurchase" class="form-control" type="number" min="0" step="0.01" placeholder="Min purchase">
+                    <input id="couponExpiresAt" class="form-control" type="datetime-local">
+                    <button class="btn btn-primary" type="submit">Create Coupon</button>
+                </form>
+                <div class="table-responsive mt-4">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Code</th>
+                                <th>Type</th>
+                                <th>Value</th>
+                                <th>Uses</th>
+                                <th>Min</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="couponsTable">
+                            <tr><td colspan="8">Loading coupons...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="card mb-4">
+            <div class="card-body">
+                <h2 class="section-title">Orders</h2>
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>User</th>
+                                <th>Products</th>
+                                <th>Total</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ordersTable">
+                            <tr><td colspan="6">Loading orders...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="card mb-4">
+            <div class="card-body">
+                <h2 class="section-title">Transactions</h2>
+                <div class="table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>User</th>
+                                <th>Order</th>
+                                <th>Type</th>
+                                <th>Amount</th>
+                                <th>Balance</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+                        <tbody id="transactionsTable">
+                            <tr><td colspan="7">Loading transactions...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script type="module" src="/src/js/admin.js"></script>
+</body>
+</html>

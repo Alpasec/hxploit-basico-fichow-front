@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wallet - Fichow</title>
+    <link rel="stylesheet" href="/src/css/styles.css">
+    <script src="/src/js/env.js"></script>
+</head>
+<body>
+    <div id="navbar"></div>
+    <div class="container">
+        <div class="page-header">
+            <h1 class="page-title">My Wallet</h1>
+        </div>
+        
+        <div class="grid grid-cols-3">
+            <div class="card">
+                <div class="card-body text-center">
+                    <h3 style="color:var(--muted)">Current Balance</h3>
+                    <div id="walletBalance" style="font-size: 3rem; font-weight: 800; color: var(--primary); margin: 1rem 0;">
+                        S/ 0.00
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <h4>Top Up</h4>
+                    <button id="quickTopupBtn" class="btn btn-primary btn-block mt-4">+100 SO</button>
+                    <form id="topupForm" class="mt-4">
+                        <div class="form-group">
+                            <input type="number" id="amount" class="form-control" placeholder="Monto en PEN" step="0.01" min="1" required>
+                        </div>
+                        <button type="submit" class="btn btn-secondary btn-block">Agregar otro monto</button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="card" style="grid-column: span 2;">
+                <div class="card-header">
+                    <h3>Transaction History</h3>
+                </div>
+                <div class="card-body table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Type</th>
+                                <th>Amount</th>
+                                <th>Description</th>
+                            </tr>
+                        </thead>
+                        <tbody id="transactionsTable">
+                            <tr><td colspan="4">Loading transactions...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script type="module" src="/src/js/wallet.js"></script>
+</body>
+</html>

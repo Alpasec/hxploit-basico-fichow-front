@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fichow - Sabroso y Digital</title>
+    <link rel="stylesheet" href="/src/css/styles.css">
+    <script src="/src/js/env.js"></script>
+</head>
+<body>
+    <div id="navbar"></div>
+    <div class="container mt-4">
+        <div class="text-center" style="padding: 4rem 1rem;">
+            <h1 style="font-size: 3rem; color: var(--primary); margin-bottom: 1rem;">Welcome to Fichow</h1>
+            <p style="font-size: 1.25rem; color: var(--muted); margin-bottom: 2rem; max-width: 600px; margin-left: auto; margin-right: auto;">The most realistic educational store for ordering delicious chaufa. Fast, simple, and digital.</p>
+            <div class="flex justify-center gap-2" style="justify-content: center;">
+                <a href="/products.html" class="btn btn-primary" style="font-size: 1.1rem; padding: 0.75rem 1.5rem;">Order Now</a>
+                <a href="/register.html" class="btn btn-secondary" style="font-size: 1.1rem; padding: 0.75rem 1.5rem;">Join Us</a>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-3 mt-4" style="margin-top: 4rem;">
+            <div class="card text-center" style="padding: 2rem;">
+                <h3 style="margin-bottom: 1rem; color: var(--primary-dark);">Fast Delivery</h3>
+                <p class="product-desc">Hot and fresh chaufa delivered straight to your door in minutes.</p>
+            </div>
+            <div class="card text-center" style="padding: 2rem;">
+                <h3 style="margin-bottom: 1rem; color: var(--primary-dark);">Digital Wallet</h3>
+                <p class="product-desc">Manage your balance easily with our integrated secure wallet.</p>
+            </div>
+            <div class="card text-center" style="padding: 2rem;">
+                <h3 style="margin-bottom: 1rem; color: var(--primary-dark);">Exclusive Coupons</h3>
+                <p class="product-desc">Enjoy amazing discounts on combos and family meals.</p>
+            </div>
+        </div>
+    </div>
+    <script type="module">
+        import { renderNavbar } from '/src/js/layout.js';
+        renderNavbar();
+    </script>
+</body>
+</html>

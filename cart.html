@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cart - Fichow</title>
+    <link rel="stylesheet" href="/src/css/styles.css">
+    <script src="/src/js/env.js"></script>
+</head>
+<body>
+    <div id="navbar"></div>
+    <div class="container">
+        <div class="page-header">
+            <h1 class="page-title">Shopping Cart</h1>
+        </div>
+        
+        <div class="grid grid-cols-3">
+            <div class="card" style="grid-column: span 2;">
+                <div class="card-body table-responsive">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Product</th>
+                                <th>Price</th>
+                                <th>Quantity</th>
+                                <th>Subtotal</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="cartItems">
+                            <tr><td colspan="5">Loading cart...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-body">
+                    <h3>Order Summary</h3>
+                    <div class="mt-4 form-group flex gap-2">
+                        <input type="text" id="couponCode" class="form-control" placeholder="Coupon Code">
+                        <button id="applyCouponBtn" class="btn btn-secondary">Apply</button>
+                    </div>
+                    <div class="mt-4 flex justify-between">
+                        <span>Subtotal:</span>
+                        <span id="subtotalAmt">$0.00</span>
+                    </div>
+                    <div class="mt-4 flex justify-between" style="color:var(--success);">
+                        <span>Discount:</span>
+                        <span id="discountAmt">-$0.00</span>
+                    </div>
+                    <div class="mt-4 flex justify-between" style="font-weight:bold; font-size:1.2rem;">
+                        <span>Total:</span>
+                        <span id="totalAmt">$0.00</span>
+                    </div>
+                    <button id="checkoutBtn" class="btn btn-primary btn-block mt-4" disabled>Proceed to Checkout</button>
+                    <button id="clearCartBtn" class="btn btn-secondary btn-block mt-4">Limpiar carrito</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script type="module" src="/src/js/cart.js"></script>
+</body>
+</html>

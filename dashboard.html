@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Fichow</title>
+    <link rel="stylesheet" href="/src/css/styles.css">
+    <script src="/src/js/env.js"></script>
+</head>
+<body>
+    <div id="navbar"></div>
+    <div class="container">
+        <div class="page-header">
+            <h1 class="page-title">Dashboard</h1>
+        </div>
+        
+        <div class="card mb-4">
+            <div class="card-body">
+                <h2>Welcome, <span id="userName" style="color:var(--primary)"></span>!</h2>
+                <p class="mt-4">Role: <span id="userRole" class="badge badge-orange"></span></p>
+                <p class="mt-4">Saldo: <strong id="walletBalance" style="color:var(--primary)">S/ 0.00</strong></p>
+            </div>
+        </div>
+        
+        <div class="grid grid-cols-3">
+            <a href="/products.html" class="card card-body text-center" style="border: 1px solid var(--primary);">
+                <h3 style="color: var(--primary-dark)">Menu & Products</h3>
+            </a>
+            <a href="/wallet.html" class="card card-body text-center" style="border: 1px solid var(--primary);">
+                <h3 style="color: var(--primary-dark)">My Wallet</h3>
+            </a>
+            <a href="/orders.html" class="card card-body text-center" style="border: 1px solid var(--primary);">
+                <h3 style="color: var(--primary-dark)">My Orders</h3>
+            </a>
+            <a href="/cart.html" class="card card-body text-center" style="border: 1px solid var(--primary);">
+                <h3 style="color: var(--primary-dark)">My Cart</h3>
+            </a>
+            <a href="/admin.html" id="adminPanelLink" class="card card-body text-center hidden" style="border: 1px solid var(--error);">
+                <h3 style="color: var(--error)">Admin Panel</h3>
+            </a>
+        </div>
+    </div>
+    <script type="module" src="/src/js/dashboard.js"></script>
+</body>
+</html>
