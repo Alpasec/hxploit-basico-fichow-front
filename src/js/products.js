@@ -34,12 +34,6 @@ function loadProducts() {
 }
 
 window.addToCart = function(productId) {
-    const token = localStorage.getItem('access_token');
-    if (!token) {
-        window.location.href = '/login.html';
-        return;
-    }
-    
     api.post('/cart/items', { product_id: productId, quantity: 1 })
         .then(res => {
             if(res.success) {

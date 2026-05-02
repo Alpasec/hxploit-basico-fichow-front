@@ -8,14 +8,10 @@ export const api = {
             ...options.headers,
         };
 
-        const token = localStorage.getItem('access_token');
-        if (token) {
-            headers['Authorization'] = `Bearer ${token}`;
-        }
-
         const configOptions = {
             method: options.method || 'GET',
             headers,
+            credentials: 'include',
         };
 
         if (options.body) {
@@ -28,7 +24,6 @@ export const api = {
             
             if (!response.ok) {
                 if (response.status === 401 && !url.includes('/auth/login')) {
-                    localStorage.removeItem('access_token');
                     localStorage.removeItem('user');
                     window.location.href = '/login.html';
                 }

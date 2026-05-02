@@ -1,10 +1,9 @@
 import { api } from './api.js';
 
 function checkAuth() {
-    const token = localStorage.getItem('access_token');
     const user = JSON.parse(localStorage.getItem('user'));
     
-    if (token && user) {
+    if (user) {
         window.location.href = '/dashboard.html';
     }
 }
@@ -18,7 +17,6 @@ function handleLogin(e) {
     api.post('/auth/login', { email, password })
         .then(response => {
             if (response.success) {
-                localStorage.setItem('access_token', response.data.access_token);
                 localStorage.setItem('user', JSON.stringify(response.data.user));
                 window.location.href = '/dashboard.html';
             } else {

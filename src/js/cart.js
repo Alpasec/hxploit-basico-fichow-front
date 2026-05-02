@@ -14,8 +14,6 @@ function init() {
 
 function loadCart() {
     const cartContainer = document.getElementById('cartItems');
-    const token = localStorage.getItem('access_token');
-    if (!token) return;
 
     api.get('/cart')
         .then(response => {

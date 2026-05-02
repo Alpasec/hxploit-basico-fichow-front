@@ -1,14 +1,15 @@
+import { api } from './api.js';
+
 export function renderNavbar() {
     const navbarEl = document.getElementById('navbar');
     if (!navbarEl) return;
     
-    const token = localStorage.getItem('access_token');
     const userStr = localStorage.getItem('user');
     const user = userStr ? JSON.parse(userStr) : null;
     
     let linksHTML = '';
     
-    if (token && user) {
+    if (user) {
         linksHTML = `
             <a href="/dashboard.html" class="nav-link">Dashboard</a>
             <a href="/products.html" class="nav-link">Products</a>
@@ -41,9 +42,11 @@ export function renderNavbar() {
     const logoutBtn = document.getElementById('logoutBtn');
     if (logoutBtn) {
         logoutBtn.addEventListener('click', () => {
-            localStorage.removeItem('access_token');
-            localStorage.removeItem('user');
-            window.location.href = '/login.html';
+            api.post('/auth/logout', {})
+                .finally(() => {
+                    localStorage.removeItem('user');
+                    window.location.href = '/login.html';
+                });
         });
     }
 }

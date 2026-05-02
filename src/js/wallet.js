@@ -14,6 +14,11 @@ function loadWallet() {
     api.get('/wallets/me')
         .then(response => {
             if (response.success) {
+                return api.get(`/wallets/${response.data.id}`);
+            }
+        })
+        .then(response => {
+            if (response?.success) {
                 document.getElementById('walletBalance').textContent = money(response.data.balance);
             }
         })
@@ -28,7 +33,7 @@ function loadTransactions() {
         .then(response => {
             if (response.success) {
                 if (response.data.length === 0) {
-                    tbody.innerHTML = '<tr><td colspan="4" class="text-center">No transactions found</td></tr>';
+                    tbody.innerHTML = '<tr><td colspan="5" class="text-center">No transactions found</td></tr>';
                     return;
                 }
                 tbody.innerHTML = response.data.map(tx => `
@@ -39,12 +44,13 @@ function loadTransactions() {
                             ${tx.type === 'PURCHASE' ? '-' : '+'}${money(tx.amount)}
                         </td>
                         <td>${escapeHtml(tx.description || '')}</td>
+                        <td><button class="btn btn-secondary btn-sm" onclick="viewTransaction(${tx.id})">View</button></td>
                     </tr>
                 `).join('');
             }
         })
         .catch(err => {
-            tbody.innerHTML = '<tr><td colspan="4" class="text-center" style="color:var(--error);">Failed to load transactions</td></tr>';
+            tbody.innerHTML = '<tr><td colspan="5" class="text-center" style="color:var(--error);">Failed to load transactions</td></tr>';
         });
 }
 
@@ -74,6 +80,17 @@ function topUp(amount) {
         })
         .catch(err => alert(err.data?.message || 'Error topping up wallet'));
 }
+
+window.viewTransaction = function(transactionId) {
+    api.get(`/transactions/${transactionId}`)
+        .then(response => {
+            if (response.success) {
+                const tx = response.data;
+                alert(`Transaction #${tx.id}\nUser: ${tx.user_id}\nType: ${tx.type}\nAmount: ${money(tx.amount)}\nBefore: ${money(tx.balance_before)}\nAfter: ${money(tx.balance_after)}`);
+            }
+        })
+        .catch(err => alert(err.data?.message || 'Error loading transaction'));
+};
 
 function money(value) {
     return `S/ ${Number(value).toFixed(2)}`;

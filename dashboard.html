@@ -21,6 +21,17 @@
                 <p class="mt-4">Saldo: <strong id="walletBalance" style="color:var(--primary)">S/ 0.00</strong></p>
             </div>
         </div>
+
+        <div class="card mb-4">
+            <div class="card-body">
+                <h2 class="section-title">Profile</h2>
+                <div id="profileAlert" class="alert hidden"></div>
+                <form id="profileForm" class="admin-form">
+                    <input id="profileFullName" class="form-control" placeholder="Full name" required>
+                    <button class="btn btn-primary" type="submit">Save Profile</button>
+                </form>
+            </div>
+        </div>
         
         <div class="grid grid-cols-3">
             <a href="/products.html" class="card card-body text-center" style="border: 1px solid var(--primary);">
